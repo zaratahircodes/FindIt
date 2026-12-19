@@ -1,0 +1,7 @@
+
+__pycache__/
+*.pyc
+findit.db
+.env
+venv/
+.venv/

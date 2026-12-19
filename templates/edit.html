@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Item - FindIt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Find<span>It.</span></h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/items">Browse Items</a>
+    </div>
+</nav>
+
+<section class="form-container">
+    <h1>Edit Item</h1>
+    <p>Update the details of your reported item.</p>
+
+    <form method="POST">
+
+        <label>Item Name</label>
+        <input type="text" name="item_name"
+               value="{{ item.item_name }}" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="Electronics" {% if item.category == 'Electronics' %}selected{% endif %}>Electronics</option>
+            <option value="Books & Notes" {% if item.category == 'Books & Notes' %}selected{% endif %}>Books & Notes</option>
+            <option value="Accessories" {% if item.category == 'Accessories' %}selected{% endif %}>Accessories</option>
+            <option value="Clothing" {% if item.category == 'Clothing' %}selected{% endif %}>Clothing</option>
+            <option value="Other" {% if item.category == 'Other' %}selected{% endif %}>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description">{{ item.description or '' }}</textarea>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="{{ item.location }}" required>
+
+        <label>Contact Information</label>
+        <input type="text" name="contact"
+               value="{{ item.contact }}" required>
+
+        <label>Report Type</label>
+        <select name="status" required>
+            <option value="Lost" {% if item.status == 'Lost' %}selected{% endif %}>Lost</option>
+            <option value="Found" {% if item.status == 'Found' %}selected{% endif %}>Found</option>
+        </select>
+
+        <button type="submit" class="btn">Update Item</button>
+
+    </form>
+</section>
+
+<footer>
+    <p>FindIt. | Smart Campus Lost & Found System</p>
+</footer>
+
+</body>
+</html>

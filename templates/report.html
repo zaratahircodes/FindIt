@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item - FindIt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Find<span>It.</span></h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/items">Browse Items</a>
+    </div>
+</nav>
+
+<section class="form-container">
+    <h1>Report an Item</h1>
+    <p>Help someone find their lost belongings.</p>
+
+    <form method="POST">
+        <label>Item Name</label>
+        <input type="text" name="item_name" placeholder="e.g. Black Wallet" required>
+
+        <label>Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Electronics</option>
+            <option>Books & Notes</option>
+            <option>Accessories</option>
+            <option>Clothing</option>
+            <option>Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe the item..." minlength="10"></textarea>
+
+        <label>Last Seen / Found Location</label>
+        <input type="text" name="location" placeholder="e.g. Library" required>
+
+        <label>Contact Information</label>
+        <input type="text" name="contact" placeholder="Your email or phone" minlength="5" required>
+
+        <label>Report Type</label>
+        <select name="status" required>
+            <option value="">Select Type</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+
+        <button type="submit" class="btn">Submit Report</button>
+    </form>
+</section>
+
+<footer>
+    <p>FindIt. | Smart Campus Lost & Found System</p>
+</footer>
+
+</body>
+</html>

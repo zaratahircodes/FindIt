@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt - Campus Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Find<span>It.</span></h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/items">Browse Items</a>
+            <a href="/report">Report Item</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Lost Something? <span>Find It Here.</span></h1>
+        <p>A smart campus platform to reconnect students with their lost belongings.</p>
+        <a href="/report" class="btn">Report an Item</a>
+        <a href="/items" class="btn secondary">Browse Items</a>
+    </header>
+
+    <section class="stats">
+    <div class="stat-card">
+        <h2>{{ total_items }}</h2>
+        <p>Total Reported Items</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ lost_items }}</h2>
+        <p>Lost Items</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>{{ found_items }}</h2>
+        <p>Found Items</p>
+    </div>
+</section>
+
+<section class="activity">
+    <h2>Recent Activity</h2>
+    <p>Latest updates from the campus community</p>
+
+    <div class="activity-list">
+        {% for item in items %}
+        <div class="activity-card">
+            <h3>{{ item.item_name }}</h3>
+            <p>{{ item.status }} item reported at {{ item.location }}</p>
+            <small>{{ item.date }}</small>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+    <section class="recent">
+        <section class="how-it-works">
+    <h2>How FindIt Works</h2>
+    <p class="section-subtitle">
+        Finding your lost belongings is now easier than ever.
+    </p>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <div class="step-number">01</div>
+            <h3>Report an Item</h3>
+            <p>
+                Submit details about an item you have lost
+                or found on campus.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">02</div>
+            <h3>Search Items</h3>
+            <p>
+                Browse reported items and use filters
+                to find what you are looking for.
+            </p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">03</div>
+            <h3>Reconnect</h3>
+            <p>
+                Contact the person who reported the item
+                and arrange its return.
+            </p>
+        </div>
+
+    </div>
+</section>
+        <h2>Recently Reported Items</h2>
+
+        {% if items %}
+            <div class="item-grid">
+                {% for item in items %}
+                    <div class="item-card">
+                        <h3>{{ item.item_name }}</h3>
+                        <p><strong>Category:</strong> {{ item.category }}</p>
+                        <p><strong>Location:</strong> {{ item.location }}</p>
+                        <p>
+    <strong>Status:</strong>
+    <span class="status {{ item.status|lower }}">
+        {{ item.status }}
+    </span>
+</p>
+                        <p><strong>Date:</strong> {{ item.date }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No items reported yet. Be the first to report one!</p>
+        {% endif %}
+    </section>
+
+    <section class="about">
+    <h2>About FindIt</h2>
+    <p>
+        FindIt is a smart campus Lost & Found platform designed
+        to help students report, search, and recover lost belongings.
+        It makes the process simple, convenient, and organized.
+    </p>
+</section>
+
+    <footer>
+        <p>FindIt. | Smart Campus Lost & Found System</p>
+    </footer>
+
+</body>
+</html>
